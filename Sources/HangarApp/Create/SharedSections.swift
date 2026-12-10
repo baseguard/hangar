@@ -22,6 +22,8 @@ struct NetworkChoiceSection: View {
         case .managed:
             "NAT through Hangar's network: allow and block lists, isolation, a stable address, and VMs can reach each other."
         case .nat: "The system's NAT: internet and this Mac, no traffic rules, and VMs can't reach each other."
+        case .bridged:
+            "Joins the network this Mac is on: the VM gets its address from your router and other devices see it. No traffic rules."
         case .none: "No network adapter."
         }
     }

@@ -90,8 +90,8 @@ struct Create: ParsableCommand {
 
         @Option(
             help: ArgumentHelp(
-                "Default: managed, Hangar's network with traffic rules. nat: the system's NAT, without traffic rules. none: no network.",
-                valueName: "managed|nat|none"))
+                "Default: managed, Hangar's network with traffic rules. nat: the system's NAT, without traffic rules. bridged: the network this Mac is on, without traffic rules. none: no network.",
+                valueName: "managed|nat|bridged|none"))
         var network: NetworkMode?
 
         @Option(

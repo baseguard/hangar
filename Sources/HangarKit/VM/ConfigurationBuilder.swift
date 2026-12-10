@@ -1,6 +1,7 @@
 import Foundation
 import HangarDisks
 import HangarSupport
+import Security
 import Virtualization
 
 package enum ConsoleMode: Sendable {
@@ -252,6 +253,8 @@ struct ConfigurationBuilder {
             attachment = VZFileHandleNetworkDeviceAttachment(fileHandle: guestNetwork)
         case .nat:
             attachment = VZNATNetworkDeviceAttachment()
+        case .bridged:
+            attachment = VZBridgedNetworkDeviceAttachment(interface: try bridgedInterface())
         case .none:
             return []
         }
@@ -265,6 +268,29 @@ struct ConfigurationBuilder {
         device.attachment = attachment
 
         return [device]
+    }
+
+    /// The Mac's first network that has an address, so the guest joins the LAN the Mac is on.
+    private func bridgedInterface() throws -> VZBridgedNetworkInterface {
+        guard Self.canBridge else {
+            throw HangarError(
+                "This build of Hangar can't bridge networks: that needs Apple's com.apple.vm.networking entitlement. Switch '\(bundle.name)' to Hangar Managed or NAT."
+            )
+        }
+
+        let connected = Set(HostInterfaces.addresses().map(\.interface))
+        let bridgeable = VZBridgedNetworkInterface.networkInterfaces
+        guard let interface = bridgeable.first(where: { connected.contains($0.identifier) }) else {
+            throw HangarError("This Mac isn't connected to a network to bridge. Connect to Wi-Fi or Ethernet first.")
+        }
+        return interface
+    }
+
+    /// Checked up front because without it the framework only says the configuration is invalid.
+    private static var canBridge: Bool {
+        guard let task = SecTaskCreateFromSelf(nil) else { return false }
+        let entitlement = SecTaskCopyValueForEntitlement(task, "com.apple.vm.networking" as CFString, nil)
+        return entitlement as? Bool == true
     }
 
     static func shareTag(for os: GuestOS) -> String {
