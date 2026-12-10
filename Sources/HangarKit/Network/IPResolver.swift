@@ -38,6 +38,8 @@ package enum IPResolver {
                 IPv4Address(ip).map { !SharedNetwork.subnet.contains($0) } ?? false
             }
             return leaseLookup(mac: mac, where: notShared) ?? arpLookup(mac: mac, where: notShared)
+        case .bridged:
+            return arpLookup(mac: mac)
         }
     }
 

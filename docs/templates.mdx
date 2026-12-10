@@ -61,7 +61,7 @@ Only `os` is needed; anything left out gets the usual default.
 | `os` | `macos`, `linux` or `windows` |
 | `from` | One of: `image` (a registry image, a `.tar` from `hangar export`, or `vanilla`, `base`, `xcode` for macOS), `cloudImage` (`debian`, `ubuntu` or `fedora`), `diskImage` (Linux: a file or an https URL), `iso` (Linux or Windows: a file or an https URL; Linux also `omarchy`), `ipsw` (macOS: a file, an https URL or `latest`) |
 | `cpu`, `memory`, `disk` | Processors, and memory and disk size in GB |
-| `network` | `managed`, `nat` or `none` |
+| `network` | `managed`, `nat`, `bridged` or `none` |
 | `display` | The screen's width and height, from 640x480 to 7680x4320, and pixels per inch |
 | `traffic` | Traffic rules, in the same form as an exported rules file (see [Traffic rules](traffic-rules.mdx)) |
 | `secrets` | The secrets the VM expects: name, hosts, and optionally the header and the prefix before the value, or `basicUser` to sign in with Basic auth instead (see [Secrets](secrets.mdx)) |

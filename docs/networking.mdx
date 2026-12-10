@@ -7,7 +7,7 @@ order: 1
 
 # Networking
 
-Every VM gets one of three networks. Pick it with `--network` when you create the VM, or change it later with
+Every VM gets one of four networks. Pick it with `--network` when you create the VM, or change it later with
 `hangar set`.
 
 ## Modes
@@ -16,6 +16,7 @@ Every VM gets one of three networks. Pick it with `--network` when you create th
 |---|---|---|
 | Hangar Managed (default) | `managed` | NAT through Hangar's network: allow and block lists, isolation, a stable address, VMs can reach each other |
 | NAT | `nat` | The system's NAT: internet and this Mac, no traffic rules, VMs can't reach each other |
+| Bridged | `bridged` | Joins the network this Mac is on: the VM gets its address from your router and devices on that network see it, e.g. Xcode finds an iPhone on the same Wi-Fi. No traffic rules. Works in Hangar's releases, not in a build you make yourself |
 | None | `none` | No network |
 
 Only Hangar Managed VMs get [traffic rules](traffic-rules.mdx).
